@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT Prima Usaha - Solusi Pasti Untuk Bisnis Anda</title>
+  <style>
+    :root {
+      --primary: #4e342e;       /* Cokelat Tua Korporat */
+      --primary-light: #6d4c41; /* Cokelat Hangat */
+      --accent: #c59b27;        /* Emas Aksen */
+      --bg-cream: #faf6f0;      /* Krem Hangat */
+      --bg-white: #ffffff;
+      --text-dark: #2c1e1a;
+      --text-muted: #6e5d57;
+      --border-soft: #e6dcd2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigasi */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 14px 0;
+      box-shadow: 0 4px 14px rgba(44, 30, 26, 0.25);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .logo-badge {
+      width: 46px;
+      height: 46px;
+      background-color: var(--accent);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: #f3e5ab;
+      letter-spacing: 0.4px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      font-size: 1.4rem;
+      padding: 4px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      padding: 6px 0;
+      display: inline-block;
+    }
+
+    nav ul li a:hover {
+      color: #f3e5ab;
+    }
+
+    /* Dropdown Desktop */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 0;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      flex-direction: column;
+      gap: 0;
+      z-index: 999;
+    }
+
+    nav ul li:hover .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-menu li a {
+      color: var(--text-dark);
+      padding: 9px 16px;
+      width: 100%;
+      font-size: 0.9rem;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: var(--bg-cream);
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(78, 52, 46, 0.92), rgba(109, 76, 65, 0.85)),
+                  url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #ffffff;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px;
+      transition: min-height 0.3s ease;
+    }
+
+    .hero.shrink {
+      min-height: 290px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .hero h2 {
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+      color: #f5ebe0;
+    }
+
+    .btn-hero {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+
+    .btn-hero:hover {
+      background-color: #e0b436;
+      transform: translateY(-2px);
+    }
+
+    /* Section Umum */
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.85rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 38px;
+      font-size: 0.96rem;
+    }
+
+    /* Grid Sistem */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    /* Card Style */
+    .card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 6px 18px rgba(78, 52, 46, 0.06);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    .card p, .card ul {
+      color: var(--text-dark);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      padding-left: 20px;
+    }
+
+    .card ul li {
+      margin-bottom: 8px;
+    }
+
+    .pillar-num {
+      display: inline-block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* Kartu Produk / Layanan Distribusi */
+    .product-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-img-box {
+      width: 100%;
+      height: 220px;
+      background-color: #ede3d8;
+      overflow: hidden;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.4s ease;
+    }
+
+    .product-img:hover {
+      transform: scale(1.06);
+    }
+
+    .product-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-list {
+      list-style: none !important;
+      padding-left: 0 !important;
+      margin: 12px 0 18px;
+      flex: 1;
+    }
+
+    .spec-list li {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+    }
+
+    .spec-list li:last-child {
+      border-bottom: none;
+    }
+
+    .badge-tag {
+      margin-top: auto;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--accent);
+      color: var(--primary);
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Promo Box */
+    .promo-box {
+      text-align: center;
+      padding: 40px 24px;
+      background-color: var(--bg-white);
+      border: 2px dashed var(--accent);
+      border-radius: 14px;
+    }
+
+    /* Form Contact Us */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #ffffff;
+    }
+
+    .btn-submit {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--primary-light);
+    }
+
+    /* Modal Lightbox Zoom Gambar */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background-color: rgba(44, 30, 26, 0.92);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 86vh;
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: #f5ebe0;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Responsif Mobile (HP) */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        width: 100%;
+        display: none;
+        margin-top: 12px;
+        background-color: #3e2723;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 14px;
+      }
+
+      nav.active {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      nav ul li {
+        width: 100%;
+      }
+
+      .dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--accent);
+        background-color: rgba(255, 255, 255, 0.08);
+        border-radius: 0 8px 8px 0;
+        margin-left: 8px;
+        margin-top: 6px;
+        padding: 6px 0 6px 12px;
+        display: flex;
+      }
+
+      .dropdown-menu li a {
+        color: #f5ebe0;
+      }
+
+      .hero {
+        min-height: 320px;
+        padding: 36px 16px;
+      }
+
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER & NAVIGASI -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="brand">
+        <div class="logo-badge">PU</div>
+        <div class="brand-text">
+          <h1>PT Prima Usaha</h1>
+          <p>Solusi Pasti Untuk Bisnis Anda</p>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">☰</button>
+
+      <nav id="mainNav">
+        <ul>
+          <li>
+            <a href="#tentang">Tentang ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="#profil-perusahaan">Profil Perusahaan</a></li>
+              <li><a href="#profil-ceo">Profil CEO</a></li>
+              <li><a href="#visi-misi">Visi & Misi</a></li>
+              <li><a href="#pilar-usaha">Tujuan & Bisnis</a></li>
+            </ul>
+          </li>
+          <li><a href="#produk">Produk & Distribusi</a></li>
+          <li><a href="#promo">Promo</a></li>
+          <li><a href="#news">Pemasaran & Info</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <div class="hero" id="heroBanner">
+    <div class="container">
+      <span class="hero-tag">Perdagangan & Distributor Lokal Yogyakarta</span>
+      <h2>Solusi Pasti Untuk Bisnis Anda</h2>
+      <p>Menyediakan berbagai kebutuhan sehari-hari berkualitas dengan harga terjangkau untuk masyarakat umum maupun mitra toko-toko kecil di Yogyakarta.</p>
+      <a href="#contact" class="btn-hero">Hubungi Mitra Distribusi</a>
+    </div>
+  </div>
+
+  <!-- SECTION TENTANG KAMI -->
+  <section id="tentang">
+    <div class="container">
+      <h2 class="section-title">Tentang PT Prima Usaha</h2>
+      <p class="section-subtitle">Mitra distribusi dan perdagangan lokal terpercaya yang berkomitmen menjaga ketersediaan produk kebutuhan harian.</p>
+
+      <div class="grid-2">
+        <div class="card" id="profil-perusahaan">
+          <h3>Profil Perusahaan</h3>
+          <p>
+            <strong>PT Prima Usaha</strong> merupakan perusahaan perdagangan dan distributor lokal di Yogyakarta yang berfokus pada penyediaan berbagai kebutuhan sehari-hari berkualitas dengan harga terjangkau. Kami hadir untuk memudahkan masyarakat sekitar dan toko-toko kecil dalam memperoleh stok barang secara cepat, ramah, dan terjamin.
+          </p>
+        </div>
+
+        <div class="card" id="profil-ceo">
+          <h3>Pimpinan & Kantor Operasional</h3>
+          <ul>
+            <li><strong>CEO:</strong> Hanifah Dyah Marsitanti</li>
+            <li><strong>Alamat:</strong> Kampus 1 Universitas Teknologi Yogyakarta, Jl. Siliwangi (Ringroad Utara), Jombor, Sleman, Yogyakarta 55284</li>
+            <li><strong>Telepon / WhatsApp:</strong> 08216349921</li>
+            <li><strong>Email:</strong> primausaha@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- VISI & MISI -->
+      <div class="card" id="visi-misi" style="margin-top: 24px;">
+        <h3>Visi & Misi Perusahaan</h3>
+        <p style="margin-bottom: 14px;">
+          <strong>Visi Perusahaan:</strong> Menjadi perusahaan perdagangan dan distributor lokal yang terpercaya di Yogyakarta dengan menyediakan produk berkualitas, harga yang terjangkau, serta pelayanan yang baik kepada pelanggan.
+        </p>
+        <strong>Misi Perusahaan:</strong>
+        <ul style="margin-top: 8px;">
+          <li>Menyediakan berbagai kebutuhan sehari-hari dengan kualitas baik dan harga terjangkau.</li>
+          <li>Memberikan pelayanan yang ramah dan cepat kepada setiap pelanggan.</li>
+          <li>Menjalin kerja sama yang baik dan berkelanjutan dengan pelanggan serta toko-toko kecil.</li>
+          <li>Menjaga ketersediaan produk secara konsisten agar kebutuhan pelanggan dapat terpenuhi dengan baik.</li>
+        </ul>
+      </div>
+
+      <!-- 3 PILAR UTAMA (01 TUJUAN, 02 PEMASARAN, 03 BISNIS) -->
+      <div class="grid-3" id="pilar-usaha" style="margin-top: 24px;">
+        <div class="card">
+          <span class="pillar-num">01.</span>
+          <h3>Tujuan</h3>
+          <p>Menyediakan berbagai kebutuhan sehari-hari dengan produk yang berkualitas dan harga yang terjangkau, serta memudahkan masyarakat dan toko-toko kecil dalam memperoleh barang yang dibutuhkan.</p>
+        </div>
+
+        <div class="card">
+          <span class="pillar-num">02.</span>
+          <h3>Pemasaran</h3>
+          <p>Dilakukan secara terpadu melalui media sosial seperti Instagram (<strong>@primausaha_</strong>) dan WhatsApp, serta penawaran produk secara langsung kepada toko-toko kecil dan masyarakat sekitar.</p>
+        </div>
+
+        <div class="card">
+          <span class="pillar-num">03.</span>
+          <h3>Bisnis</h3>
+          <p>Meningkatkan volume penjualan, memperluas jangkauan pelanggan di wilayah Yogyakarta, mendapatkan keuntungan yang stabil, serta mengembangkan skala usaha secara bertahap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION PRODUK & DISTRIBUSI -->
+  <section id="produk">
+    <div class="container">
+      <h2 class="section-title">Lini Produk & Distribusi</h2>
+      <p class="section-subtitle">Pasokan barang kebutuhan pokok dan harian yang siap disalurkan untuk warung, toko kelontong, maupun konsumen rumah tangga.</p>
+
+      <div class="grid-2">
+        <!-- Kategori 1 -->
+        <div class="card product-card">
+          <div class="product-img-box">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80" alt="Pasokan Kebutuhan Pokok Harian" class="product-img zoomable">
+          </div>
+          <div class="product-body">
+            <h3>Paket Grosir Kebutuhan Sehari-hari</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Distribusi barang konsumsi harian lengkap untuk toko-toko kecil dan warung.</p>
+            <ul class="spec-list">
+              <li><strong>Target Mitra:</strong> Toko kelontong, warung sembako, dan reseller lokal</li>
+              <li><strong>Keunggulan Harga:</strong> Harga grosir terjangkau untuk menjaga margin mitra toko</li>
+              <li><strong>Ketersediaan Stok:</strong> Pasokan rutin dan terjamin agar rak toko tidak kosong</li>
+              <li><strong>Pengiriman:</strong> Layanan antar cepat di area Sleman & Yogyakarta</li>
+            </ul>
+            <div class="badge-tag">Siap Suplai Partai Kecil & Grosir</div>
+          </div>
+        </div>
+
+        <!-- Kategori 2 -->
+        <div class="card product-card">
+          <div class="product-img-box">
+            <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=900&q=80" alt="Belanja Kebutuhan Rumah Tangga" class="product-img zoomable">
+          </div>
+          <div class="product-body">
+            <h3>Kebutuhan Rumah Tangga & Masyarakat</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Penyediaan barang konsumsi berkualitas langsung bagi masyarakat sekitar.</p>
+            <ul class="spec-list">
+              <li><strong>Target Pelanggan:</strong> Masyarakat umum, rumah tangga, dan mahasiswa sekitar</li>
+              <li><strong>Kualitas Produk:</strong> Produk pilihan terjamin mutu dan masa simpannya</li>
+              <li><strong>Pemesanan Praktis:</strong> Dapat dipesan langsung melalui WhatsApp & Instagram</li>
+              <li><strong>Pelayanan:</strong> Responsif, ramah, dan harga bersahabat</li>
+            </ul>
+            <div class="badge-tag">Pemesanan Eceran & Paket Harian</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION PROMO -->
+  <section id="promo">
+    <div class="container">
+      <h2 class="section-title">Promo Mitra & Pelanggan</h2>
+      <div class="promo-box">
+        <h3 style="color: var(--primary); margin-bottom: 8px;">Penawaran Spesial Mitra Toko Kecil</h3>
+        <p style="color: var(--text-muted);">Dapatkan harga khusus untuk pengambilan paket grosir pertama bagi toko-toko kecil di area Sleman dan Yogyakarta. Hubungi tim kami melalui WhatsApp di <strong>08216349921</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION PEMASARAN & INFORMASI -->
+  <section id="news">
+    <div class="container">
+      <h2 class="section-title">Strategi & Jangkauan Pemasaran</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Pemasaran Digital (Media Sosial)</h3>
+          <p>
+            PT Prima Usaha mempermudah pemesanan dan informasi katalog produk terbaru melalui kanal digital resmi di Instagram (<strong>@primausaha_</strong>) dan layanan pesan cepat <strong>WhatsApp (08216349921)</strong> sehingga pelanggan dapat memesan kapan saja.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Pemasaran Langsung & Kemitraan Lokal</h3>
+          <p>
+            Selain kanal digital, tim kami aktif menjangkau dan menawarkan produk secara langsung kepada toko-toko kecil serta masyarakat di sekitar wilayah Sleman dan Yogyakarta untuk membangun kemitraan jangka panjang yang saling menguntungkan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION CONTACT US -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-subtitle">Ingin bermitra untuk suplai toko kecil atau memesan kebutuhan harian? Hubungi kami secara langsung.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Kontak Resmi PT Prima Usaha</h3>
+          <ul>
+            <li><strong>CEO:</strong> Hanifah Dyah Marsitanti</li>
+            <li><strong>Telepon / WhatsApp:</strong> 08216349921</li>
+            <li><strong>Email:</strong> primausaha@gmail.com</li>
+            <li><strong>Instagram:</strong> @primausaha_</li>
+            <li><strong>Alamat Kantor:</strong> Kampus 1 Universitas Teknologi Yogyakarta, Jl. Siliwangi (Ringroad Utara), Jombor, Sleman, Yogyakarta 55284</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Kirim Pesan Pemesanan / Kemitraan</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap / Nama Toko</label>
+              <input type="text" id="nama" required placeholder="Masukkan nama Anda atau nama toko">
+            </div>
+            <div class="form-group">
+              <label for="kontak">No. WhatsApp / Email</label>
+              <input type="text" id="kontak" required placeholder="Contoh: 0821xxxxxxx">
+            </div>
+            <div class="form-group">
+              <label for="pesan">Kebutuhan Produk / Pesan</label>
+              <textarea id="pesan" rows="4" required placeholder="Tuliskan daftar kebutuhan barang atau pertanyaan kemitraan..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Kirim Pesan via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL LIGHTBOX ZOOM GAMBAR -->
+  <div class="lightbox" id="lightboxModal">
+    <img src="" alt="Preview Gambar" id="lightboxImg">
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 PT Prima Usaha — Solusi Pasti Untuk Bisnis Anda. Sleman, Yogyakarta.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Toggle Menu Mobile (HP)
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('active');
+    });
+
+    document.querySelectorAll('#mainNav a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          mainNav.classList.remove('active');
+        }
+      });
+    });
+
+    // Efek Hero Banner Menyusut Saat Di-scroll
+    const heroBanner = document.getElementById('heroBanner');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        heroBanner.classList.add('shrink');
+      } else {
+        heroBanner.classList.remove('shrink');
+      }
+    });
+
+    // Lightbox Zoom Gambar
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    document.querySelectorAll('.zoomable').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxModal.classList.add('open');
+      });
+    });
+
+    lightboxModal.addEventListener('click', () => {
+      lightboxModal.classList.remove('open');
+    });
+
+    // Form Contact Us Terhubung ke WhatsApp PT Prima Usaha (08216349921)
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const kontak = document.getElementById('kontak').value.trim();
+      const pesan = document.getElementById('pesan').value.trim();
+
+      const nomorWA = '628216349921';
+      const teksWA = `Halo PT Prima Usaha,%0A%0A*Nama/Toko:* ${encodeURIComponent(nama)}%0A*Kontak:* ${encodeURIComponent(kontak)}%0A*Pesan:* ${encodeURIComponent(pesan)}`;
+
+      window.open(`https://wa.me/${nomorWA}?text=${teksWA}`, '_blank');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
